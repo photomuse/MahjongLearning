@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hong Kong Mahjong Teaching Materials</title>
+<style>
+  @page {
+    size: 11in 8.5in;
+    margin: 0.35in 0.5in 0.35in 0.3in;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    color: #222;
+    margin: 0;
+    padding: 0;
+    line-height: 1.28;
+  }
+
+  .page {
+    page-break-after: always;
+    width: 100%;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* ---------- Headers ---------- */
+  .page-title {
+    font-size: 25pt;
+    font-weight: 700;
+    margin: 0 0 2px 0;
+    letter-spacing: -0.5px;
+  }
+  .page-subtitle {
+    font-size: 14pt;
+    color: #666;
+    margin: 0 0 10px 0;
+    font-weight: 400;
+  }
+  .page-header {
+    border-bottom: 2px solid #333;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    display: table;
+    width: 100%;
+  }
+  .page-header > div {
+    display: table-cell;
+    vertical-align: bottom;
+  }
+  .page-header .how-to {
+    font-size: 10pt;
+    color: #555;
+    width: 4.2in;
+    line-height: 1.35;
+    text-align: left;
+  }
+  .page-header .how-to strong { color: #222; }
+
+  em { font-style: normal; font-weight: 700; }
+
+  /* ---------- Columns ----------
+     WeasyPrint's flexbox collapses narrow min-content columns, so we use
+     table layout (table-layout: fixed) to get equal-width, side-by-side
+     columns that behave reliably. Border-spacing gives the inter-column gap. */
+  .columns-3 {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 14px 0;
+    margin-left: -14px;
+    margin-right: -14px;
+  }
+  .columns-3 > .col {
+    display: table-cell;
+    vertical-align: top;
+    width: 33.33%;
+  }
+
+  .columns-4 {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 10px 0;
+    margin-left: -10px;
+    margin-right: -10px;
+  }
+  .columns-4 > .col {
+    display: table-cell;
+    vertical-align: top;
+    width: 25%;
+  }
+
+  .columns-5 {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 8px 0;
+    margin-left: -8px;
+    margin-right: -8px;
+  }
+  .columns-5 > .col {
+    display: table-cell;
+    vertical-align: top;
+    width: 20%;
+  }
+
+  /* ---------- Section headings ---------- */
+  .section-head {
+    font-size: 15pt;
+    font-weight: 700;
+    margin: 6px 0 5px 0;
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid #333;
+  }
+  .section-head:first-child { margin-top: 0; }
+
+  /* ---------- Card blocks (color-coded) ---------- */
+  .block {
+    border-radius: 6px;
+    padding: 6px 8px 6px 10px;
+    margin: 0 0 5px 0;
+    position: relative;
+    page-break-inside: avoid;
+  }
+  .block .b-title {
+    font-weight: 700;
+    font-size: 12pt;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .block .b-title .fan-pill { margin-right: 6px; }
+  .block .b-desc {
+    font-size: 10pt;
+    color: #333;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+  .fan-pill {
+    display: inline-block;
+    min-width: 22px;
+    height: 22px;
+    line-height: 22px;
+    border-radius: 11px;
+    background: #222;
+    color: #fff;
+    font-size: 11pt;
+    text-align: center;
+    padding: 0 6px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Color palettes matching Reference sheet */
+  .green   { background: #e4f3d9; }
+  .green   .fan-pill { background: #4a7c2a; }
+  .orange  { background: #f7e2d2; }
+  .orange  .fan-pill { background: #c56a2a; }
+  .blue    { background: #d4e8ef; }
+  .blue    .fan-pill { background: #2f7a94; }
+  .pink    { background: #f4d8e8; }
+  .pink    .fan-pill { background: #a83e77; }
+  .yellow  { background: #f1ecc5; }
+  .yellow  .fan-pill { background: #8a7a1a; }
+  .grey    { background: #eeeeee; }
+  .grey    .fan-pill { background: #555; }
+
+  .indent { margin-left: 14px; }
+
+  /* ---------- Overview (menu) sheet ---------- */
+  .phase-card {
+    border-radius: 8px;
+    padding: 12px 14px;
+    height: 100%;
+  }
+  .phase-card.p1 { background: #e4f3d9; border-top: 6px solid #4a7c2a; }
+  .phase-card.p2 { background: #d4e8ef; border-top: 6px solid #2f7a94; }
+  .phase-card.p3 { background: #f4d8e8; border-top: 6px solid #a83e77; }
+
+  .phase-num {
+    font-size: 12.5pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .phase-title {
+    font-size: 20pt;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    line-height: 1.1;
+  }
+  .phase-goal {
+    font-style: italic;
+    font-size: 10.5pt;
+    margin: 2px 0 8px 0;
+    color: #333;
+  }
+  .phase-section-head {
+    font-size: 11pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 8px 0 3px 0;
+    color: #222;
+    border-bottom: 1px solid rgba(0,0,0,0.2);
+    padding-bottom: 2px;
+  }
+  .phase-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 4px 0;
+  }
+  .phase-list li {
+    padding: 2px 0 2px 14px;
+    position: relative;
+    font-size: 10.5pt;
+    line-height: 1.3;
+  }
+  .phase-list li::before {
+    content: "▸";
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    font-size: 9pt;
+  }
+  .note-box {
+    font-size: 9.5pt;
+    padding: 6px 8px;
+    background: rgba(0,0,0,0.06);
+    border-radius: 4px;
+    margin-top: 8px;
+    line-height: 1.35;
+  }
+
+  /* ---------- Tile reference mini-table ---------- */
+  .tile-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin: 4px 0;
+  }
+  .tile-table th, .tile-table td {
+    border: 1px solid #bbb;
+    padding: 3px 4px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .tile-table th {
+    background: #f0f0f0;
+    font-weight: 700;
+    font-size: 10pt;
+  }
+  .tile-table td.label {
+    background: #fafafa;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ---------- Payment table ---------- */
+  .pay-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11pt;
+    margin: 3px 0;
+  }
+  .pay-table th {
+    background: #2f7a94;
+    color: #fff;
+    padding: 3px 5px;
+    text-align: center;
+    font-weight: 700;
+  }
+  .pay-table td {
+    border: 1px solid #ccc;
+    padding: 3px 5px;
+    text-align: center;
+  }
+
+  /* ---------- Numbered list for rules ---------- */
+  .rules-list {
+    list-style: none;
+    counter-reset: rules;
+    padding-left: 0;
+    margin: 0;
+  }
+  .rules-list > li {
+    counter-increment: rules;
+    padding: 4px 6px 4px 28px;
+    margin-bottom: 3px;
+    position: relative;
+    font-size: 10.5pt;
+    line-height: 1.35;
+    background: #f7f7f7;
+    border-radius: 4px;
+    page-break-inside: avoid;
+  }
+  .rules-list > li::before {
+    content: counter(rules);
+    position: absolute;
+    left: 6px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+    background: #333;
+    color: #fff;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 9.5pt;
+  }
+  .rules-list .hl {
+    background: #fff8dc;
+    border-left: 3px solid #d4a017;
+  }
+
+  /* Highlighted "NEW" pill */
+  .new-tag {
+    display: inline-block;
+    background: #d4a017;
+    color: #fff;
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 8px;
+    vertical-align: middle;
+    letter-spacing: 0.3px;
+    margin-right: 3px;
+  }
+
+  /* ---------- Terminology list ---------- */
+  .term-list {
+    font-size: 10pt;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .term-list li {
+    padding: 3px 4px;
+    border-bottom: 1px dotted #ccc;
+    line-height: 1.3;
+  }
+  .term-list li:last-child { border-bottom: none; }
+  .term-list .term {
+    font-weight: 700;
+    color: #222;
+  }
+  .term-list .cn {
+    font-style: italic;
+    color: #666;
+    font-size: 9.5pt;
+  }
+
+  .small { font-size: 9.5pt; color: #555; }
+  .tight { margin: 0; }
+
+  /* Seat diagram */
+  .seat-diagram {
+    width: 100%;
+    margin: 6px 0;
+    padding: 14px 4px;
+    background: #fafafa;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    position: relative;
+    text-align: center;
+    font-size: 11.5pt;
+    line-height: 1.4;
+  }
+  .seat-diagram .seat {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #999;
+    margin: 3px 2px;
+    min-width: 84px;
+    font-weight: 600;
+  }
+  .seat-diagram .dealer {
+    background: #fff4c2;
+    border-color: #d4a017;
+  }
+  .seat-diagram .row { margin: 5px 0; }
+
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- PAGE 1: OVERVIEW / MENU SHEET                                 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Hong Kong Mahjong — Learning Session</div>
+    </div>
+  </div>
+
+  <div class="columns-3">
+
+    <!-- PHASE 1 -->
+    <div class="col">
+      <div class="phase-card p1">
+        <div class="phase-num">Part 1</div>
+        <h2 class="phase-title">Introducing Mahjong</h2>
+        <div class="phase-section-head">You'll learn</div>
+        <ul class="phase-list">
+          <li>The tiles — 3 suits, winds, dragons</li>
+          <li>Building &amp; cutting the wall</li>
+          <li>Dealing 13-tile starting hands</li>
+          <li>Turn flow: draw → discard</li>
+          <li>Chow (sequence from left player)</li>
+          <li>Pong (triplet from anyone)</li>
+          <li>Calling Mahjong: 4 sets + 1 pair</li>
+        </ul>
+
+        <div class="phase-section-head">Scoring</div>
+        <ul class="phase-list">
+          <li>None — first to complete a hand wins</li>
+        </ul>
+
+        <div class="note-box">
+          <strong>Set aside for now:</strong> all season tiles.
+          Use a 136-tile set (no seasons) if convenient.
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="col">
+      <div class="phase-card p2">
+        <div class="phase-num">Part 2</div>
+        <h2 class="phase-title">Winds, Kongs &amp; Scoring</h2>
+        <div class="phase-section-head">New concepts</div>
+        <ul class="phase-list">
+          <li>Round wind &amp; seat wind</li>
+          <li>Kong mechanics (exposed / concealed / added)</li>
+          <li>Replacement tile draw from the <em>dead end</em></li>
+          <li>Robbing the kong</li>
+          <li>Minimum fan to win (usually 3)</li>
+          <li>Payment table &amp; "discarder pays all"</li>
+          <li>Hand-type scoring (flushes, all-triplets, etc.)</li>
+        </ul>
+
+        <div class="phase-section-head">Scoring</div>
+        <ul class="phase-list">
+          <li>Self-pick · Concealed hand</li>
+          <li>Dragon triplet · Wind triplet</li>
+          <li>Kong replacement · Robbing the kong</li>
+          <li>All sequences · All triplets · All concealed</li>
+          <li>Half flush · Full flush</li>
+        </ul>
+
+        <div class="note-box">
+          Simple fan scoring introduced here.
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="col">
+      <div class="phase-card p3">
+        <div class="phase-num">Part 3</div>
+        <h2 class="phase-title">Seasons &amp; Terminals</h2>
+        <div class="phase-section-head">New concepts</div>
+        <ul class="phase-list">
+          <li>Season tiles</li>
+          <li>Replacement draw for seasons</li>
+          <li>Seat season bonus</li>
+          <li>Moon under the sea (last-tile win)</li>
+        </ul>
+
+        <div class="phase-section-head">Scoring Added</div>
+        <ul class="phase-list">
+          <li>Moon under the sea</li>
+          <li>No seasons · Seat season · All seasons</li>
+          <li>Mixed terminals · All terminals · All honours</li>
+        </ul>
+
+        <div class="note-box">
+          <strong>Rare hands:</strong> Very uncommon high-fan hands (Thirteen Orphans, Nine Gates, Blessings, big dragons/winds, etc.) are on the Reference sheet.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE 2: GAME 1 CARD                                           -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title"><span style="color:#4a7c2a;">Game 1</span> · Introducing Mahjong</div>
+      <div class="page-subtitle">No scoring — first to complete a hand wins.</div>
+    </div>
+    <div class="how-to">
+      <strong>How to win:</strong> assemble 4 sets + 1 pair (14 tiles total).
+      On your turn, draw one tile and then discard one. You can also claim other players' discards.
+    </div>
+  </div>
+
+  <div class="columns-3">
+
+    <!-- COLUMN 1: Tiles + Terminology -->
+    <div class="col">
+      <div class="section-head">The Tiles</div>
+      <table class="tile-table">
+        <tr><td class="label">Dots 筒子 (1–9)</td><td>One of three suits</td></tr>
+        <tr><td class="label">Sticks 索子 (1–9)</td><td>One of three suits</td></tr>
+        <tr><td class="label">Characters 萬子 (1–9)</td><td>One of three suits</td></tr>
+        <tr><td class="label">Winds 風 (E/S/W/N)</td><td>Honour tiles</td></tr>
+        <tr><td class="label">Dragons 三元 </br> (Red 中 / Green 發 / White 白)</td><td>Honour tiles</td></tr>
+        <tr><td colspan="2" class="small"><strong>Total:</strong> ×4 of each = 136 tiles.</td></tr>
+      </table>
+
+      <div class="section-head">Terminology</div>
+      <ul class="term-list">
+        <li><span class="term">Mahjong</span> <span class="cn">麻雀 ma zoek</span> — winning the hand</li>
+        <li><span class="term">Set</span> — a group of 3 tiles (a chow or pong)</li>
+        <li><span class="term">Meld</span> — a set that is also face up</li>
+        <li><span class="term">Pair</span> — two identical tiles (the "eye" of the hand)</li>
+        <li><span class="term">Chow</span> <span class="cn">上 soeng</span> — 3 consecutive tiles, same suit (e.g. 4-5-6 dots)</li>
+        <li><span class="term">Pong</span> <span class="cn">碰 pung</span> — 3 identical tiles</li>
+        <li><span class="term">Honour</span> Winds or Dragons; can only make a Pong, not a Chow 
+      </ul>
+    </div>
+
+    <!-- COLUMN 2: Setup + Turn Flow -->
+    <div class="col">
+      <div class="section-head">Setting Up</div>
+      <ol class="rules-list">
+        <li>Shuffle all tiles face-down in the middle.</li>
+        <li>Each of the 4 players builds a wall: 17 stacks of 2 tiles (34 tiles each) in front of them. Push walls together to form a square.</li>
+        <li>Dealer rolls the dice to determine which wall to break and where to cut.</li>
+        <li>Starting from the cut, deal 13 tiles to each player in turn order (E → S → W → N). 
+        <li>Dealer plays first — then play proceeds counterclockwise.</li>
+      </ol>
+
+      <div class="block grey" style="margin-top:6px;">
+        <div class="b-title">⚠ Two directions at once</div>
+        <div class="b-desc">Players take turns <em>counterclockwise</em> (E→S→W→N). The draw point moves <em>clockwise</em> along the wall. Turn order and wall order run opposite to each other.</div>
+      </div>
+
+      <div class="section-head">Turn Flow</div>
+      <ol class="rules-list">
+        <li>Draw one tile from the wall (unless you just claimed a discard).</li>
+        <li>Can you win? Check for Mahjong.</li>
+        <li>Discard one tile face-up in front of you.</li>
+        <li>Other players may now interrupt to claim your discard.</li>
+      </ol>
+    </div>
+
+    <!-- COLUMN 3: Claiming + Winning -->
+    <div class="col">
+      <div class="section-head">Claiming a Discard</div>
+
+      <div class="block green">
+        <div class="b-title">Chow — sequence</div>
+        <div class="b-desc">If the player to your left discards a tile that completes a run in your hand (e.g. you hold 5-6 of sticks and they discard 7), say "Chow". Expose the three tiles, then discard.</div>
+      </div>
+
+      <div class="block orange">
+        <div class="b-title">Pong — triplet</div>
+        <div class="b-desc">If any player discards a tile that makes a triplet with a pair in your hand, say "Pong". Expose the three tiles, then discard.</div>
+      </div>
+
+      <div class="block yellow">
+        <div class="b-title">Mahjong — winning</div>
+        <div class="b-desc">If a drawn or discarded tile completes 4 sets + 1 pair, say "Mahjong" and reveal your hand. This ends the round.</div>
+      </div>
+
+      <div class="block grey">
+        <div class="b-title">Draw — nobody wins</div>
+        <div class="b-desc">If the wall runs out, the round is a draw. The dealer keeps the deal.</div>
+      </div>
+
+      <div class="section-head">Notes</div>
+      <ul class="phase-list">
+        <li>Priority when multiple players call the same discard: Mahjong &gt; Pong &gt; Chow.</li>
+        <li>Exposed melds stay exposed — tiles don't return to hand.</li>
+        <li>Say the call before the next player draws, or the window closes.</li>
+        <li>Sequences (Chow) cannot wrap. 9-1-2 is not valid.</li>
+      </ul>
+    </div>
+      <div class="block grey" style="margin-top:6px;">
+        <div class="b-title">Hand size rule</div>
+        <div class="b-desc">Between turns, your hand always has 13 tiles (including any exposed tiles). When you win, you have 14.</div>
+      </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE 3: GAME 2 CARD — CONCEPTS & MECHANICS                    -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title"><span style="color:#2f7a94;">Game 2</span> · Winds &amp; Kongs</div>
+      <div class="page-subtitle">Positional winds and the kong (4-identical). Scoring rules on next page.</div>
+    </div>
+  </div>
+
+  <div class="columns-3">
+
+    <!-- COLUMN 1: Terminology + Round/Game Flow -->
+    <div class="col">
+      <div class="section-head"><span class="new-tag">NEW</span>Terminology</div>
+      <ul class="term-list">
+        <li><span class="term">Fan</span> <span class="cn">番</span> — the scoring unit (additive)</li>
+        <li><span class="term">Round wind</span> <span class="cn">圈風</span> — the prevailing wind</li>
+        <li><span class="term">Seat wind</span> <span class="cn">門風</span> — your personal wind</li>
+        <li><span class="term">Kong</span> <span class="cn">槓 gong</span> — 4 identical tiles</li>
+        <li><span class="term">Dead end</span> — the opposite side of the wall; where replacement tiles are drawn</li>
+        <li><span class="term">Self-pick</span> <span class="cn">自摸 zi mo</span> — win on a tile you drew</li>
+        <li><span class="term">Win from discard</span> <span class="cn">食和 sik wu</span> — win on a tile someone discarded</li>
+        <li><span class="term">Chicken hand</span> <span class="cn">雞和 gaai wu</span> — 0-fan hand (can't win under min-fan rule)</li>
+      </ul>
+
+      <div class="section-head">Round &amp; Game Flow</div>
+
+      <div class="block grey">
+        <div class="b-title">Dealer rotation</div>
+        <div class="b-desc">Dealer keeps the deal on a win or draw. Otherwise the deal rotates <em>counterclockwise</em> to the next seat.</div>
+      </div>
+
+      <div class="block grey">
+        <div class="b-title">Round structure</div>
+        <div class="b-desc">One <em>round</em> = every player has been dealer once. The round wind then advances East → South → West → North. Four round winds = one full game.</div>
+      </div>
+
+      <div class="block grey">
+        <div class="b-title">Draws</div>
+        <div class="b-desc">If the wall runs out before anyone wins, the round is a draw — no payments, dealer keeps the deal.</div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2: Seat & Round Winds (fleshed out) -->
+    <div class="col">
+      <div class="section-head">Seat &amp; Round Winds</div>
+      <div class="seat-diagram">
+        <div class="row"><span class="seat">North 北</span></div>
+        <div class="row">
+          <span class="seat">West 西</span>
+          <span class="seat dealer">Dealer · East 東</span>
+          <span class="seat">South 南</span>
+        </div>
+        <div style="font-size:9.5pt; color:#666; margin-top:4px;">Dealer is always East. Play goes counterclockwise: E → N → W → S.</div>
+      </div>
+
+      <div class="block blue">
+        <div class="b-title">Seat wind 門風</div>
+        <div class="b-desc">Every player has a personal wind based on their seat relative to the dealer (East / South / West / North). When the deal rotates, your seat wind changes.</div>
+      </div>
+
+      <div class="block blue">
+        <div class="b-title">Round wind 圈風</div>
+        <div class="b-desc">The prevailing wind for the entire round — shared by all four players. Starts at East and advances after every player has been dealer.</div>
+      </div>
+
+      <div class="block blue">
+        <div class="b-title">Double wind</div>
+        <div class="b-desc">When a single wind is <em>both</em> your seat wind and the round wind, a pong/kong of that wind counts twice! (see scoring).</div>
+      </div>
+
+    </div>
+
+    <!-- COLUMN 3: Kong Types + Robbing -->
+    <div class="col">
+      <div class="section-head" style="margin-top:8px;"><span class="new-tag">NEW</span>Kong Mechanics</div>
+      <div class="small" style="margin-bottom:4px;">A <strong>kong</strong> is 4 identical tiles — takes the place of a pong and counts as one set.</div>
+      <ol class="rules-list">
+        <li>Declare "kong" and expose the four tiles.</li>
+        <li>Draw a replacement tile from the <em>dead end</em> of the wall.</li>
+        <li>Check for Mahjong, then discard as normal.</li>
+      </ol>
+      <div class="section-head">Kong Types</div>
+
+      <div class="block orange">
+        <div class="b-title">Exposed kong</div>
+        <div class="b-desc">Another player discards the 4th tile of a pong in your hand. Interrupt with "kong" and expose all four.</div>
+      </div>
+
+      <div class="block orange">
+        <div class="b-title">Concealed kong</div>
+        <div class="b-desc">All four tiles came from your own draws. Declare on your turn; keep the outer two face-down to mark concealed.</div>
+      </div>
+
+      <div class="block orange">
+        <div class="b-title">Added kong (promoted pong)</div>
+        <div class="b-desc">You hold an <em>exposed</em> pong and draw the 4th tile. On your turn, add it to the meld.</div>
+      </div>
+
+      <div class="block grey">
+        <div class="b-title">Robbing the kong</div>
+        <div class="b-desc">When an <em>added</em> kong is declared, any player waiting on that tile may interrupt with Mahjong. Doesn't apply to concealed or exposed kongs.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE 4: GAME 2 CARD — SCORING                                 -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title"><span style="color:#2f7a94;">Game 2</span> · Scoring</div>
+      <div class="page-subtitle">Fan system, payouts, and the Game 2 fan table.</div>
+    </div>
+  </div>
+
+  <div class="columns-3">
+
+    <!-- COLUMN 1: Payment Table + Scoring Rules -->
+    <div class="col">
+      <div class="section-head">Payment Table</div>
+      <table class="pay-table">
+        <tr><th>Fan</th><th>Points</th><th>Fan</th><th>Points</th></tr>
+        <tr><td>0</td><td>1</td><td>7</td><td>48</td></tr>
+        <tr><td>1</td><td>2</td><td>8</td><td>64</td></tr>
+        <tr><td>2</td><td>4</td><td>9</td><td>96</td></tr>
+        <tr><td>3</td><td>8</td><td>10</td><td>128</td></tr>
+        <tr><td>4</td><td>16</td><td>11</td><td>192</td></tr>
+        <tr><td>5</td><td>24</td><td>12</td><td>256</td></tr>
+        <tr><td>6</td><td>32</td><td>13+</td><td>384</td></tr>
+      </table>
+
+      <div class="block yellow">
+        <div class="b-title">Self-pick payout</div>
+        <div class="b-desc">All 3 opponents pay you the point value for your fan.</div>
+      </div>
+
+      <div class="block yellow">
+        <div class="b-title">Discard — "discarder pays all"</div>
+        <div class="b-desc">Only the discarder pays, but at <em>double</em> the point value.</div>
+      </div>
+
+      <div class="block grey">
+        <div class="b-title">Minimum fan</div>
+        <div class="b-desc">You must reach at least <strong>3 fan</strong> to declare Mahjong. Below that, you keep playing — a 0-fan hand is a <em>chicken hand</em> (雞和).</div>
+      </div>
+
+      <div class="block grey">
+        <div class="b-title">Stacking &amp; indents</div>
+        <div class="b-desc">Fan is additive across features, except that <em>indented</em> hands replace their parent — don't double-count (e.g. Full Flush replaces Mixed Flush).</div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2: Win Actions + Wind & Dragon scoring -->
+    <div class="col">
+      <div class="section-head">Win Actions</div>
+
+      <div class="block green">
+        <div class="b-title"><span class="fan-pill">1</span> Self-Pick 自摸</div>
+        <div class="b-desc">You drew your own winning tile.</div>
+      </div>
+
+      <div class="block green indent">
+        <div class="b-title"><span class="fan-pill">2</span> Win by Kong Replacement 槓上開花</div>
+        <div class="b-desc">Winning tile was the replacement after a kong.</div>
+      </div>
+
+      <div class="block green">
+        <div class="b-title"><span class="fan-pill">1</span> Concealed Hand 門前清</div>
+        <div class="b-desc">You took no tiles from opponents (no chows, no exposed pongs/kongs).</div>
+      </div>
+
+      <div class="block green">
+        <div class="b-title"><span class="fan-pill">1</span> Robbing the Kong 搶槓</div>
+        <div class="b-desc">Won on a tile being added to an exposed pong.</div>
+      </div>
+
+      <div class="section-head">Wind &amp; Dragon Triplets</div>
+
+      <div class="block blue">
+        <div class="b-title"><span class="fan-pill">1×</span> Dragon Triplet 三元牌</div>
+        <div class="b-desc">Pong or kong of dragons (red, green, or white). 1 fan per dragon triplet.</div>
+      </div>
+
+      <div class="block blue">
+        <div class="b-title"><span class="fan-pill">1×</span> Round / Seat Wind 圈風 / 門風</div>
+        <div class="b-desc">Pong/kong of round wind <em>or</em> your seat wind = 1 fan each. If the triplet is <em>both</em> (double wind), count 2 fan.</div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3: Hand-Type Scoring + Fan Table -->
+    <div class="col">
+      <div class="section-head">Set-Type Hands</div>
+
+      <div class="block orange">
+        <div class="b-title"><span class="fan-pill">1</span> All Sequences 平糊</div>
+        <div class="b-desc">All four sets are chows (no pongs or kongs). Pair can be anything.</div>
+      </div>
+
+      <div class="block orange">
+        <div class="b-title"><span class="fan-pill">3</span> All Triplets 對對糊</div>
+        <div class="b-desc">All four sets are pongs or kongs (no chows).</div>
+      </div>
+
+      <div class="block orange indent">
+        <div class="b-title"><span class="fan-pill">8</span> All Concealed Triplets 四暗刻</div>
+        <div class="b-desc">All triplets formed without taking from opponents. Must self-pick (or discard completes the pair).</div>
+      </div>
+
+      <div class="section-head">Flush Hands</div>
+
+      <div class="block blue">
+        <div class="b-title"><span class="fan-pill">3</span> Mixed Flush 混一色</div>
+        <div class="b-desc">Hand is one suit + honour tiles (winds / dragons).</div>
+      </div>
+
+      <div class="block blue indent">
+        <div class="b-title"><span class="fan-pill">7</span> Full Flush 清一色</div>
+        <div class="b-desc">Hand is one suit only — no honours. <em>Replaces Mixed Flush.</em></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE 4: GAME 3 CARD                                           -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title"><span style="color:#a83e77;">Game 3</span> · Seasons &amp; Terminals</div>
+      <div class="page-subtitle">Everything from Games 1–2, plus season tiles, Moon Under the Sea, and restricted-tile hand types.</div>
+    </div>
+    <div class="how-to">
+      Tile set grows to 144 (+8 season tiles). Each player now builds a wall
+      of 18 stacks of 2 (36 tiles each). Season fan doesn't count toward the 3-fan minimum.
+    </div>
+  </div>
+
+  <div class="columns-3">
+
+    <!-- COLUMN 1: Seasons rules + scoring -->
+    <div class="col">
+      <div class="section-head"><span class="new-tag">NEW</span>Seasons</div>
+
+      <div class="small" style="margin-bottom:4px;">
+        Your set has 8 season tiles. Each is numbered to match a seat:
+      </div>
+
+      <table class="tile-table">
+        <tr><th>Number</th><th>Matches Seat</th></tr>
+        <tr><td>1</td><td>East 東</td></tr>
+        <tr><td>2</td><td>South 南</td></tr>
+        <tr><td>3</td><td>West 西</td></tr>
+        <tr><td>4</td><td>North 北</td></tr>
+      </table>
+      <div class="small" style="margin-top:-2px; font-style:italic;">Traditional sets number them 1–4 with two of each</div>
+
+      <div class="section-head">When You Draw a Season</div>
+      <ol class="rules-list">
+        <li>Reveal it immediately and set it aside face-up.</li>
+        <li>Draw a replacement tile from the <em>dead end</em> of the wall.</li>
+        <li>Continue your turn normally (check for Mahjong, then discard).</li>
+      </ol>
+      <div class="small" style="margin-top:4px;">Seasons are never discarded, never melded, and never part of your winning hand — they just sit there as bonus points.</div>
+
+      <div class="block pink">
+        <div class="b-title">Dealing seasons at setup</div>
+        <div class="b-desc">If anyone's starting hand contains seasons, each affected player sets them aside and draws replacements <em>in turn order starting from the dealer</em> until no one has seasons in-hand.</div>
+      </div>
+
+    </div>
+
+    <!-- COLUMN 2: Win Action + Restricted Tile Hands + Strategy -->
+    <div class="col">
+      <div class="section-head">Season Scoring</div>
+
+      <div class="block pink">
+        <div class="b-title"><span class="fan-pill">1×</span> Seat Season 正花</div>
+        <div class="b-desc">1 fan for each season tile matching your seat number.</div>
+      </div>
+
+      <div class="block pink">
+        <div class="b-title"><span class="fan-pill">1</span> No Seasons 無花</div>
+        <div class="b-desc">You have zero season tiles.</div>
+      </div>
+
+      <div class="block pink">
+        <div class="b-title"><span class="fan-pill">1</span> All Seasons 一檯花</div>
+        <div class="b-desc">You have all of the season tiles in the set.</div>
+      </div>
+      <div class="section-head">More Scoring Rules</div>
+
+      <div class="block green">
+        <div class="b-title"><span class="fan-pill">1</span> Moon Under The Sea 海底撈月</div>
+        <div class="b-desc">You win on the very last tile drawn from the wall or the last discard.</div>
+      </div>
+
+      <div class="block blue">
+        <div class="b-title"><span class="fan-pill">1</span>Mixed Terminals 混么九</div>
+        <div class="b-desc">You only have 1s, 9s, winds, or dragons. </div>
+      </div>
+
+      <div class="block orange">
+        <div class="b-title"><span class="fan-pill">4</span> Seven Pairs 七對子</div>
+        <div class="b-desc">Seven distinct pairs (14 tiles). Replaces the usual "4 sets + 1 pair" structure. 
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COLUMN 3: Full cumulative fan summary -->
+    <div class="col">
+      <div class="section-head">Fan Summary</div>
+      <table class="tile-table" style="font-size:9pt;">
+        <tr><th>Feature</th><th>Fan</th></tr>
+
+        <tr><td colspan="2" style="background:#e4f3d9; font-weight:700;">Win Actions</td></tr>
+        <tr><td>Self-Pick</td><td>1</td></tr>
+        <tr><td>Concealed Hand</td><td>1</td></tr>
+        <tr><td>Robbing the Kong</td><td>1</td></tr>
+        <tr><td>Win by Kong Replacement</td><td>2</td></tr>
+        <tr><td>Moon Under The Sea </td><td>1</td></tr>
+
+        <tr><td colspan="2" style="background:#d4e8ef; font-weight:700;">Triplets Bonuses</td></tr>
+        <tr><td>Dragon triplet (each)</td><td>1×</td></tr>
+        <tr><td>Round / Seat wind triplet</td><td>1×</td></tr>
+        <tr><td>Mixed Terminals</td><td>1</td></tr>
+
+        <tr><td colspan="2" style="background:#d4e8ef; font-weight:700;">Flush Hands</td></tr>
+        <tr><td>Mixed Flush (Half Flush)</td><td>3</td></tr>
+        <tr><td>Full Flush</td><td>7</td></tr>
+
+        <tr><td colspan="2" style="background:#f7e2d2; font-weight:700;">Set-Type Hands</td></tr>
+        <tr><td>All Sequences</td><td>1</td></tr>
+        <tr><td>All Triplets</td><td>3</td></tr>
+        <tr><td>Seven Pairs</td><td>4</td></tr>
+        <tr><td>All Concealed Triplets</td><td>8</td></tr>
+
+
+        <tr><td colspan="2" style="background:#f4d8e8; font-weight:700;">Seasons </td></tr>
+        <tr><td>No Seasons</td><td>1</td></tr>
+        <tr><td>Seat Season (each)</td><td>1×</td></tr>
+        <tr><td>All Seasons</td><td>1</td></tr>
+
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE 5: REFERENCE SHEET — UNCOMMON HANDS                      -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title"><span style="color:#8a7a1a;">Reference</span> · Uncommon High-Fan Hands</div>
+      <div class="page-subtitle">Rare hands not covered in this session.</div>
+    </div>
+  </div>
+
+  <div class="columns-3">
+
+    <!-- COLUMN 1: Special Tile Hands (Dragons + Winds) -->
+    <div class="col">
+      <div class="section-head">Special Tile Hands</div>
+      <div class="small" style="margin-bottom:4px;">Honour-tile hands. Very rare.</div>
+
+      <div class="block blue">
+        <div class="b-title"><span class="fan-pill">5</span> Small Three Dragons 小三元</div>
+        <div class="b-desc">Two dragon triplets + a pair of the third dragon.</div>
+      </div>
+
+      <div class="block blue indent">
+        <div class="b-title"><span class="fan-pill">8</span> Big Three Dragons 大三元</div>
+        <div class="b-desc">All three dragon triplets. <em>Replaces Small Three Dragons.</em></div>
+      </div>
+
+      <div class="block blue">
+        <div class="b-title"><span class="fan-pill">6</span> Small Four Winds 小四喜</div>
+        <div class="b-desc">Three wind triplets + a pair of the fourth wind.</div>
+      </div>
+
+      <div class="block blue indent">
+        <div class="b-title"><span class="fan-pill">13</span> Big Four Winds 大四喜</div>
+        <div class="b-desc">All four wind triplets. <em>Replaces Small Four Winds.</em></div>
+      </div>
+
+      <div class="section-head">Season Specials</div>
+
+      <div class="block pink">
+        <div class="b-title"><span class="fan-pill">3</span> Seven Seasons 花糊</div>
+        <div class="b-desc">You choose to declare Mahjong upon drawing and revealing your 7th season tile — even though your hand isn't otherwise complete.</div>
+      </div>
+
+      <div class="block pink">
+        <div class="b-title"><span class="fan-pill">8</span> Eight Seasons 大花糊</div>
+        <div class="b-desc">You choose to declare Mahjong upon drawing the 8th (final) season tile. Requires a set with 8 season tiles.</div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2: Special Winning Hands (Blessings + Mega hands) -->
+    <div class="col">
+      <div class="section-head">Special Winning Hands</div>
+      <div class="small" style="margin-bottom:4px;">All 13 fan — the maximum. Based on hand structure or winning condition.</div>
+
+      <div class="block yellow">
+        <div class="b-title"><span class="fan-pill">13</span> Blessing of Heaven 天糊</div>
+        <div class="b-desc">The dealer's starting hand (14 tiles) is already a winning hand — win before the first discard.</div>
+      </div>
+
+      <div class="block yellow">
+        <div class="b-title"><span class="fan-pill">13</span> Blessing of Earth 地糊</div>
+        <div class="b-desc">A non-dealer wins on the dealer's very first discard, before drawing any tile of their own.</div>
+      </div>
+
+      <div class="block yellow">
+        <div class="b-title"><span class="fan-pill">13</span> Blessing of Man 人糊</div>
+        <div class="b-desc">A non-dealer wins on their first self-pick — the first tile they draw from the wall.</div>
+      </div>
+
+      <div class="block yellow">
+        <div class="b-title"><span class="fan-pill">13</span> Nine Gates 九蓮寶燈</div>
+        <div class="b-desc">Concealed hand of 1-1-1, 2, 3, 4, 5, 6, 7, 8, 9-9-9 in a single suit, plus any 14th tile of that same suit. Any suit-matching tile wins — hence "nine gates."</div>
+      </div>
+
+      <div class="block yellow">
+        <div class="b-title"><span class="fan-pill">13</span> Thirteen Orphans 十三么</div>
+        <div class="b-desc">One each of 1 &amp; 9 (all three suits), the 4 winds, and the 3 dragons — 13 unique tiles — plus a 14th tile matching any one of those thirteen.</div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3: Other Specials + Teaching Notes -->
+    <div class="col">
+      <div class="section-head">Other Specials</div>
+
+
+      <div class="block orange">
+        <div class="b-title"><span class="fan-pill">13</span> All Quadruplets 四槓子</div>
+        <div class="b-desc">All four sets are kongs (4-of-a-kind), plus any pair. Extraordinarily rare.</div>
+      </div>
+
+      <div class="block orange">
+        <div class="b-title"><span class="fan-pill">13</span> All Terminals 清么九</div>
+        <div class="b-desc">Only 1s and 9s. Replaces Mixed Terminals.</em></div>
+      </div>
+
+      <div class="block orange">
+        <div class="b-title"><span class="fan-pill">10</span> All Honours 字一色</div>
+        <div class="b-desc">Only wind and dragon tiles — no numbered suits at all. <em>Includes All Triplets.</em></div>
+      </div>
+
+      <div class="section-head">Notes</div>
+
+      <ul class="phase-list">
+        <li>HK play caps any hand at 13 fan regardless of how many features stack.</li>
+        <li>At 13 fan, a self-pick pays 384 points from each opponent; a discard win pays 768 from the discarder.</li>
+        <li>Ultra-variant-specific hands (Jade Dragon, Ruby Dragon, etc.) aren't part of the common HK ruleset.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
